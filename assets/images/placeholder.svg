@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 450" width="350" height="450" fill="none">
+  <rect width="350" height="450" fill="#1e293b"/>
+  <circle cx="175" cy="160" r="70" fill="#334155"/>
+  <path d="M75 390 C75 270 275 270 275 390 Z" fill="#334155"/>
+  <rect x="25" y="25" width="300" height="400" rx="12" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="175" y="420" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">
+    Passport Ratio (35:45) • Place Photo Here
+  </text>
+</svg>
