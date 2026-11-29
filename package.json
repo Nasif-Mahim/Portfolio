@@ -1,0 +1,17 @@
+{
+  "name": "my-portfolio",
+  "version": "1.0.0",
+  "description": "Personal developer portfolio of Md Nasif Quaderi Mahim",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "competitive-programming",
+    "full-stack"
+  ],
+  "author": "Md Nasif Quaderi Mahim <mahim10mahim@gmail.com>",
+  "license": "MIT"
+}
