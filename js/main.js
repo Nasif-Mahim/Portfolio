@@ -54,71 +54,72 @@ function applyLight() {
 // 3-DOTS NAVIGATION MENU INTERACTION
 // ============================================================
 
-window.toggleNavMenu = function(event) {
-  if (event) {
-    if (typeof event.stopPropagation === 'function') {
-      event.stopPropagation();
-    }
-  }
+function toggleNavMenu() {
   const menu = document.getElementById('nav-dropdown-menu');
   const btn = document.getElementById('nav-menu-btn');
   if (!menu) return;
 
-  const isHidden = menu.classList.contains('hidden');
-  if (isHidden) {
+  const isClosed = menu.classList.contains('hidden');
+  if (isClosed) {
     menu.classList.remove('hidden');
     if (btn) btn.setAttribute('aria-expanded', 'true');
   } else {
     menu.classList.add('hidden');
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
-};
+}
 
-window.closeNavMenu = function() {
+function closeNavMenu() {
   const menu = document.getElementById('nav-dropdown-menu');
   const btn = document.getElementById('nav-menu-btn');
   if (!menu) return;
   menu.classList.add('hidden');
   if (btn) btn.setAttribute('aria-expanded', 'false');
-};
+}
 
-// Attach listener directly on DOMContentLoaded to guarantee it binds
+// Global click delegation for maximum reliability
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('nav-dropdown-menu');
+  const navBtn = document.getElementById('nav-menu-btn');
+  if (!menu || !navBtn) return;
+
+  // Check if click was on or inside the 3-dots button
+  if (navBtn === e.target || navBtn.contains(e.target)) {
+    toggleNavMenu();
+    return;
+  }
+
+  // Check if click was on a nav link inside the dropdown
+  if (e.target.closest && e.target.closest('.nav-item')) {
+    closeNavMenu();
+    return;
+  }
+
+  // If click was outside both the button and the dropdown, close it
+  if (!menu.contains(e.target)) {
+    closeNavMenu();
+  }
+});
+
+// Close dropdown on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeNavMenu();
+  }
+});
+
+// Apply saved theme immediately (before DOM ready to avoid flash)
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.classList.add('light-mode-pending');
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Portfolio loaded: Md Nasif Quaderi Mahim');
   const saved = localStorage.getItem('theme');
   if (saved === 'light') applyLight();
   else applyDark();
   document.documentElement.classList.remove('light-mode-pending');
-
-  // Bind 3-dots button click explicitly
-  const navBtn = document.getElementById('nav-menu-btn');
-  if (navBtn) {
-    navBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleNavMenu(e);
-    });
-  }
-
-  // Close nav menu when clicking any menu item
-  const navItems = document.querySelectorAll('.nav-item');
-  navItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      closeNavMenu();
-    });
-  });
-
-  // Close dropdown on outside click
-  document.addEventListener('click', (e) => {
-    const wrapper = document.getElementById('nav-dropdown-wrapper');
-    if (wrapper && !wrapper.contains(e.target)) {
-      closeNavMenu();
-    }
-  });
-
-  // Close dropdown on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeNavMenu();
-    }
-  });
 });
