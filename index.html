@@ -6,10 +6,10 @@
   <title>Md Nasif Quaderi Mahim | Portfolio</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Classic Editorial Serif (Cormorant Garamond + Newsreader) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>
     tailwind.config = {
@@ -17,6 +17,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
           },
           aspectRatio: {
             'passport': '3.5 / 4.5',
@@ -102,107 +104,99 @@
     <div class="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-25"></div>
   </div>
 
-  <!-- Main Container -->
-  <main class="relative z-10 w-full max-w-4xl px-6 py-16 md:py-24 flex flex-col gap-24">
+  <!-- Main Container (Expanded to max-w-6xl for optimal split layout) -->
+  <main class="relative z-10 w-full max-w-6xl px-6 py-12 md:py-20 flex flex-col gap-24">
 
-    <!-- 1. Hero Section -->
-    <section id="hero" class="flex flex-col items-center text-center">
+    <!-- 1. Top Section: Split Layout (About Me on Left, Profile/Hero on Right) -->
+    <section id="hero" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-      <!-- Photo Slot (Strict Passport Ratio 3.5 : 4.5) -->
-      <div class="relative group mb-8">
-        <!-- Glow ring on hover/focus -->
-        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-500/30 via-blue-500/30 to-indigo-500/30 blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
+      <!-- LEFT COLUMN: About Me Narrative (Takes 7 of 12 columns on desktop) -->
+      <div id="about" class="lg:col-span-7 flex flex-col order-2 lg:order-1">
+        <!-- Section Badge -->
+        <div class="flex items-center gap-2 mb-6 self-start">
+          <span class="h-px w-8 bg-cyan-500/50"></span>
+          <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">About Me</span>
+          <span class="h-px w-8 bg-cyan-500/50"></span>
+        </div>
 
-        <!-- Passport Card Frame -->
-        <div class="relative w-48 sm:w-56 md:w-64 aspect-passport rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shadow-2xl shadow-cyan-950/40">
-          <img 
-            id="profile-img"
-            src="assets/images/profile.jpg" 
-            alt="Md Nasif Quaderi Mahim - Professional Passport Photo" 
-            onerror="this.onerror=null; this.src='assets/images/placeholder.svg';"
-            class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
-          />
+        <!-- Bio Statement Card (Classic Editorial Typography) -->
+        <div class="relative w-full rounded-2xl bg-slate-900/70 border border-slate-800 p-6 sm:p-9 backdrop-blur-md shadow-2xl shadow-slate-950/50 transition hover:border-slate-700/80">
+          <div class="absolute -top-3 left-8 px-3.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-medium tracking-wide">
+            Biography
+          </div>
+
+          <div class="font-serif text-slate-200 text-base sm:text-[1.18rem] leading-[1.8] sm:leading-[1.85] space-y-4 pt-2 antialiased">
+            <p>
+              Hi, I'm <span class="text-white font-semibold underline decoration-cyan-500/50 decoration-2 underline-offset-4">Mahim</span>, a <span class="text-cyan-300 font-medium">Computer Science and Engineering (CSE)</span> student at <span class="text-white font-semibold">Gopalganj Science and Technology University</span>. I'm a passionate programmer, problem solver, and technology enthusiast who loves exploring new ideas and turning them into practical solutions.
+            </p>
+
+            <p>
+              I have a strong interest in <span class="text-cyan-400 font-semibold">Competitive Programming</span>, where I enjoy solving challenging problems, developing logical thinking, and improving my problem-solving skills. <span class="text-white font-medium">C++</span> and <span class="text-white font-medium">Python</span> are my favorite programming languages.
+            </p>
+
+            <p>
+              I'm also passionate about <span class="text-blue-400 font-semibold">Full-Stack Web Development</span> and <span class="text-indigo-400 font-semibold">App Development</span>, where I enjoy building interactive, user-friendly, and meaningful digital experiences. Beyond development, I'm deeply interested in <span class="text-cyan-300 font-medium">Computer Networking</span> and <span class="text-emerald-400 font-semibold">Cybersecurity</span>, especially <span class="text-emerald-300 font-medium italic">Ethical Hacking</span>, as I believe understanding how systems work and how to secure them is essential in today's digital world.
+            </p>
+
+            <p>
+              I'm constantly exploring the world of <span class="text-purple-400 font-semibold">Artificial Intelligence (AI)</span> and experimenting with modern AI-powered tools to build innovative projects, improve productivity, and discover new possibilities in technology. I enjoy learning emerging technologies, experimenting with new tools, and challenging myself to grow as a developer.
+            </p>
+
+            <p>
+              My goal is to become a versatile software engineer who can combine programming, development, cybersecurity, and AI to solve real-world problems and create impactful technological solutions.
+            </p>
+
+            <p class="pt-2 text-sm sm:text-base italic text-slate-300 font-normal border-t border-slate-800/70 text-center">
+              &ldquo;I believe in continuous learning, creative thinking, and building things that make a difference.&rdquo;
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Full Name Slot -->
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-3">
-        Md Nasif Quaderi Mahim
-      </h1>
+      <!-- RIGHT COLUMN: Profile Photo & Identity Card (Takes 5 of 12 columns on desktop) -->
+      <div class="lg:col-span-5 flex flex-col items-center text-center lg:sticky lg:top-24 order-1 lg:order-2">
+        <div class="relative w-full rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 sm:p-8 backdrop-blur-md shadow-2xl flex flex-col items-center">
+          
+          <!-- Photo Slot (Strict Passport Ratio 3.5 : 4.5) -->
+          <div class="relative group mb-6">
+            <!-- Glow ring on hover/focus -->
+            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-500/30 via-blue-500/30 to-indigo-500/30 blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
 
-      <!-- Professional Subtitle Slot -->
-      <p class="text-base sm:text-lg md:text-xl font-normal text-slate-300 tracking-wide max-w-2xl leading-relaxed">
-        Computer Science Student , Software Developer &amp; Competitive Programmer
-      </p>
-
-    </section>
-
-    <!-- 2. About Me Section -->
-    <section id="about" class="w-full flex flex-col items-center">
-      
-      <!-- Section Badge & Heading -->
-      <div class="flex items-center justify-center gap-2 mb-2">
-        <span class="h-px w-8 bg-cyan-500/50"></span>
-        <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">About Me</span>
-        <span class="h-px w-8 bg-cyan-500/50"></span>
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-bold text-center text-white mb-8 tracking-tight">
-        Who I Am
-      </h2>
-
-      <!-- Featured Bio Statement Card -->
-      <div class="relative w-full rounded-2xl bg-slate-900/70 border border-slate-800 p-6 sm:p-8 backdrop-blur-md shadow-2xl shadow-slate-950/50 mb-8 transition hover:border-slate-700/80">
-        <div class="absolute -top-3 left-8 px-3 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-medium">
-          Biography
-        </div>
-        <p class="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed text-center font-normal pt-2">
-          I am a student at <span class="text-white font-semibold underline decoration-cyan-500/50 decoration-2 underline-offset-4">Gopalganj Science and Technology University</span>. I am a <span class="text-cyan-400 font-semibold">Competitive Programmer</span>, <span class="text-blue-400 font-semibold">Problem Solver</span>, and <span class="text-indigo-400 font-semibold">Full-Stack Web Developer</span>.
-        </p>
-      </div>
-
-      <!-- 3 Key Focus Pillars -->
-      <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-5">
-
-        <!-- Pillar: University & Academics -->
-        <div class="group relative rounded-xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-cyan-500/40 hover:bg-slate-900/90 transition duration-300 flex flex-col items-center text-center">
-          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition duration-300">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-            </svg>
+            <!-- Passport Card Frame -->
+            <div class="relative w-44 sm:w-52 md:w-56 aspect-passport rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shadow-2xl shadow-cyan-950/40">
+              <img 
+                id="profile-img"
+                src="assets/images/profile.jpg" 
+                alt="Md Nasif Quaderi Mahim - Professional Passport Photo" 
+                onerror="this.onerror=null; this.src='assets/images/placeholder.svg';"
+                class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
-          <h3 class="text-base font-semibold text-white mb-2">Student at GSTU</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Studying Computer Science and Engineering at Gopalganj Science and Technology University.
-          </p>
-        </div>
 
-        <!-- Pillar: Competitive Programming -->
-        <div class="group relative rounded-xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-blue-500/40 hover:bg-slate-900/90 transition duration-300 flex flex-col items-center text-center">
-          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition duration-300">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
+          <!-- Full Name Slot -->
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+            Md Nasif Quaderi Mahim
+          </h1>
+
+          <!-- Professional Subtitle Slot -->
+          <p class="text-sm sm:text-base font-normal text-slate-300 tracking-wide max-w-sm leading-relaxed mb-5">
+            Computer Science Student, Software Developer &amp; Competitive Programmer
+          </p>
+
+          <!-- Badges / Status Chips -->
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-slate-800/80 w-full text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              GSTU CSE
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Available for Collabs
+            </span>
           </div>
-          <h3 class="text-base font-semibold text-white mb-2">Competitive Programming</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Active problem solver dedicated to algorithmic reasoning, data structures, and contest coding.
-          </p>
-        </div>
 
-        <!-- Pillar: Full-Stack Web Development -->
-        <div class="group relative rounded-xl bg-slate-900/60 border border-slate-800/80 p-6 hover:border-indigo-500/40 hover:bg-slate-900/90 transition duration-300 flex flex-col items-center text-center">
-          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition duration-300">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 14a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z" />
-            </svg>
-          </div>
-          <h3 class="text-base font-semibold text-white mb-2">Full-Stack Developer</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Crafting end-to-end web applications with responsive design and scalable backends.
-          </p>
         </div>
-
       </div>
 
     </section>
