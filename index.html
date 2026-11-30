@@ -28,19 +28,71 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-start font-sans antialiased relative selection:bg-cyan-500 selection:text-white">
 
-  <!-- Dark / Light Mode Toggle Button (Fixed Top-Right) -->
-  <button id="theme-toggle" onclick="toggleTheme()"
-    class="fixed top-5 right-5 z-50 w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:border-cyan-500/60 hover:text-cyan-400 transition duration-300 shadow-lg"
-    title="Toggle Light / Dark Mode">
-    <!-- Moon icon (shown in dark mode) -->
-    <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-    </svg>
-    <!-- Sun icon (shown in light mode) -->
-    <svg id="icon-sun" class="w-5 h-5" style="display:none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
-    </svg>
-  </button>
+  <!-- Top-Right Floating Controls (Theme Toggle + Quick Navigation Menu) -->
+  <div class="fixed top-5 right-5 z-50 flex items-center gap-2.5">
+    <!-- Dark / Light Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()"
+      class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:border-cyan-500/60 hover:text-cyan-400 transition duration-300 shadow-lg backdrop-blur-md"
+      title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+      <!-- Moon icon (shown in dark mode) -->
+      <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </svg>
+      <!-- Sun icon (shown in light mode) -->
+      <svg id="icon-sun" class="w-5 h-5" style="display:none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+      </svg>
+    </button>
+
+    <!-- Three Dots Navigation Menu Button & Dropdown -->
+    <div class="relative" id="nav-dropdown-wrapper">
+      <button id="nav-menu-btn" type="button" onclick="toggleNavMenu(event)"
+        class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:border-cyan-500/60 hover:text-cyan-400 transition duration-300 shadow-lg backdrop-blur-md cursor-pointer select-none"
+        title="Quick Navigation" aria-label="Quick navigation menu" aria-expanded="false" aria-controls="nav-dropdown-menu">
+        <!-- 3 Vertical Dots (Kebab icon) -->
+        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+        </svg>
+      </button>
+
+      <!-- Dropdown Menu List -->
+      <nav id="nav-dropdown-menu"
+        class="hidden absolute right-0 mt-2.5 w-56 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl py-2 z-50 text-sm transform origin-top-right transition duration-200"
+        role="menu" aria-orientation="vertical">
+        <div class="px-3 py-1.5 border-b border-slate-800/70 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+          Jump to section
+        </div>
+        <a href="#about" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>About Me</span>
+        </a>
+        <a href="#education" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>Education</span>
+        </a>
+        <a href="#skills" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+          <span>Skills &amp; Technologies</span>
+        </a>
+        <a href="#projects" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+          <span>Featured Projects</span>
+        </a>
+        <a href="#achievements" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>Achievements</span>
+        </a>
+        <a href="#experience" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Work Experience</span>
+        </a>
+        <a href="#contact" class="nav-item flex items-center gap-2.5 px-3.5 py-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition duration-150" role="menuitem">
+          <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+          <span>Get In Touch</span>
+        </a>
+      </nav>
+    </div>
+  </div>
 
   <!-- Ambient Background Accents -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden">
@@ -645,6 +697,7 @@
 
   </main>
 
-  <script src="js/main.js"></script>
+  <!-- Cache-busted Main Script -->
+  <script src="js/main.js?v=2.0"></script>
 </body>
 </html>
