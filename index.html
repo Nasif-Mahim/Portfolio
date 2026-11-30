@@ -28,6 +28,20 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-start font-sans antialiased relative selection:bg-cyan-500 selection:text-white">
 
+  <!-- Dark / Light Mode Toggle Button (Fixed Top-Right) -->
+  <button id="theme-toggle" onclick="toggleTheme()"
+    class="fixed top-5 right-5 z-50 w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:border-cyan-500/60 hover:text-cyan-400 transition duration-300 shadow-lg"
+    title="Toggle Light / Dark Mode">
+    <!-- Moon icon (shown in dark mode) -->
+    <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+    <!-- Sun icon (shown in light mode) -->
+    <svg id="icon-sun" class="w-5 h-5" style="display:none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+    </svg>
+  </button>
+
   <!-- Ambient Background Accents -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden">
     <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-cyan-600/20 to-blue-600/20 rounded-full blur-[140px]"></div>
@@ -141,7 +155,127 @@
 
     </section>
 
-    <!-- 3. Skills & Technologies Section (Professional Editorial / Resume-Grade) -->
+    <!-- 3. Education Section -->
+    <section id="education" class="w-full flex flex-col items-center">
+
+      <!-- Section Badge & Heading -->
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="h-px w-8 bg-cyan-500/50"></span>
+        <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Education</span>
+        <span class="h-px w-8 bg-cyan-500/50"></span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-center text-white mb-10 tracking-tight">
+        Academic Background
+      </h2>
+
+      <!-- Education Card -->
+      <div class="w-full rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 sm:p-10 backdrop-blur-md shadow-2xl">
+
+        <!-- Degree Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div class="flex items-center gap-4">
+            <!-- Cap Icon -->
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-tight">
+                B.Sc. in Computer Science and Engineering (CSE)
+              </h3>
+              <p class="text-sm text-cyan-400 font-medium mt-0.5">
+                Gopalganj Science and Technology University (GSTU)
+              </p>
+            </div>
+          </div>
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold shrink-0 self-start sm:self-auto">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Ongoing — 2nd Year, 1st Semester
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-slate-800/80 mb-6"></div>
+
+        <!-- Focus Areas -->
+        <div class="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-8">
+          <div class="md:w-28 shrink-0 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <span class="text-xs uppercase tracking-wider font-semibold text-indigo-300">Focus Areas</span>
+          </div>
+          <div class="flex-1 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">Data Structures</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">Algorithms</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">OOP (C++, Python)</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">Competitive Programming</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">Full‑Stack Web Development</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">App Development</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 whitespace-nowrap">Computer Network &amp; Cyber Security</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HSC Card -->
+      <div class="w-full rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 sm:p-10 backdrop-blur-md shadow-2xl mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-tight">
+                Higher Secondary Certificate (HSC)
+              </h3>
+              <p class="text-sm text-blue-400 font-medium mt-0.5">
+                Ishwardi Government College, Pabna
+              </p>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-400 text-xs font-semibold shrink-0 self-start sm:self-auto">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Completed
+          </div>
+        </div>
+      </div>
+
+      <!-- SSC Card -->
+      <div class="w-full rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 sm:p-10 backdrop-blur-md shadow-2xl mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-tight">
+                Secondary School Certificate (SSC)
+              </h3>
+              <p class="text-sm text-indigo-400 font-medium mt-0.5">
+                R.A.R.S. High School
+              </p>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-400 text-xs font-semibold shrink-0 self-start sm:self-auto">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Completed
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Skills & Technologies Section (Professional Editorial / Resume-Grade) -->
     <section id="skills" class="w-full flex flex-col items-center">
 
       <!-- Section Badge & Heading -->
@@ -198,6 +332,24 @@
             <span class="inline-flex items-center whitespace-nowrap"><span class="hover:text-indigo-300 transition-colors duration-150">Data Structures &amp; Algorithms</span><span class="text-slate-600 font-light mx-2.5">·</span></span>
             <span class="inline-flex items-center whitespace-nowrap"><span class="hover:text-indigo-300 transition-colors duration-150">OOP</span><span class="text-slate-600 font-light mx-2.5">·</span></span>
             <span class="inline-flex items-center whitespace-nowrap"><span class="hover:text-indigo-300 transition-colors duration-150">Computer Networking</span></span>
+          </div>
+        </div>
+
+        <!-- Row: Competitive Programming -->
+        <div class="py-6 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8">
+          <div class="md:w-60 shrink-0 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+            <h3 class="text-sm uppercase tracking-wider font-semibold text-orange-300">Competitive Programming</h3>
+          </div>
+          <div class="flex-1 flex flex-wrap items-center gap-y-1 text-base sm:text-lg font-normal leading-relaxed">
+            <a href="https://codeforces.com/profile/Nasif44" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-orange-300 hover:text-orange-200 transition-colors duration-150 group">
+              <!-- Codeforces icon -->
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4.5 7.5A1.5 1.5 0 0 1 6 6h2a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 8 18H6a1.5 1.5 0 0 1-1.5-1.5v-9zm6-4A1.5 1.5 0 0 1 12 2h2a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 14 18h-2a1.5 1.5 0 0 1-1.5-1.5v-13zm6 7A1.5 1.5 0 0 1 18 9h2a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 18h-2a1.5 1.5 0 0 1-1.5-1.5v-6z"/>
+              </svg>
+              <span class="underline underline-offset-4 decoration-orange-400/50">codeforces.com/profile/Nasif44</span>
+              <span class="group-hover:translate-x-0.5 transition-transform duration-150">→</span>
+            </a>
           </div>
         </div>
 
@@ -319,7 +471,42 @@
 
     </section>
 
-    <!-- 6. Contact Section -->
+    <!-- 7. Experience Section (Empty Slot) -->
+    <section id="experience" class="w-full flex flex-col items-center">
+
+      <!-- Section Badge & Heading -->
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="h-px w-8 bg-cyan-500/50"></span>
+        <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Experience</span>
+        <span class="h-px w-8 bg-cyan-500/50"></span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-center text-white mb-4 tracking-tight">
+        Work Experience
+      </h2>
+      <p class="text-sm text-slate-400 text-center max-w-lg mb-10">
+        Professional roles, internships, and collaborations will be listed here.
+      </p>
+
+      <!-- Empty Slot -->
+      <div class="w-full rounded-2xl border-2 border-dashed border-slate-800/90 bg-slate-900/40 p-12 flex flex-col items-center text-center justify-center min-h-[220px] hover:border-slate-700/80 transition duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-slate-500 mb-5 group-hover:text-cyan-400 group-hover:border-cyan-500/30 transition duration-300">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-400 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>Experience Slot — Coming Soon</span>
+        </div>
+        <h3 class="text-base font-semibold text-slate-300 mb-1">To Be Added</h3>
+        <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+          Internships, part-time roles, freelance work, or open-source contributions will appear here.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 8. Contact Section -->
     <section id="contact" class="w-full flex flex-col items-center">
 
       <!-- Section Badge & Heading -->
